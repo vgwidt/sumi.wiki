@@ -1,1 +1,3 @@
 At least prior to the initial 0.1.0 release, migrations on development branches may be squashed into a single migration prior to being merged into main.  This is to provide a cleaner migration history on the main branch that would otherwise be clouded by many experimental changes that are a result of the project being in a very early development phase.  This policy may be revised after the initial release.
+
+When it comes time to squash, run diesel migration revert on all the new migrations, generate a new migration, and manually move the SQL statements to the new migration.  Verify functionality and remove the previously squashed migrations.
